@@ -11,16 +11,16 @@
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --felt:#0e7a6e; --felt-2:#0a5a52; --ink:#f0fffc; --ink-soft:#c8f0ea;
+  --felt:#16306a; --felt-2:#070b1d; --ink:#f2f7ff; --ink-soft:#a9c8f0; --cyan:#7fd0ff; --mag:#ff3347; --ora:#ff7a85; --acc-rgb:127,208,255;
   --card:#fbf6e9; --card-edge:#d9cfb4; --black:#1d1b19; --red:#b3261e;
-  --chip:#073f3a; --chip-on:#f0fffc; --chip-on-ink:#073f3a;
+  --chip:#0e1b44; --chip-on:#7fd0ff; --chip-on-ink:#05122c;
   --serif:'Outfit','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--felt:#0a5a52;--felt-2:#06403b;--chip:#04302c}
+  :root:not([data-theme="light"]){--felt:#16306a;--felt-2:#070b1d;--chip:#0e1b44}
 }
-:root[data-theme="dark"]{--felt:#0a5a52;--felt-2:#06403b;--chip:#04302c}
+:root[data-theme="dark"]{--felt:#16306a;--felt-2:#070b1d;--chip:#0e1b44}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{
@@ -74,13 +74,13 @@ button.chip:focus-visible,.card:focus-visible{outline:3px solid #ffd76a;outline-
 select.chip{
   appearance:none;-webkit-appearance:none;min-width:190px;max-width:100%;cursor:pointer;
   font:500 .95rem var(--sans);color:var(--ink);
-  padding:9px 38px 9px 16px;border:1px solid rgba(243,236,216,.35);border-radius:999px;
-  background:var(--chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f3ecd8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
+  padding:9px 38px 9px 16px;border:1px solid rgba(127,208,255,.45);border-radius:999px;
+  background:var(--chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237fd0ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
   transition:border-color .15s,background-color .15s;
 }
-select.chip:hover{border-color:rgba(243,236,216,.7);background-color:#0a5a52}
+select.chip:hover{border-color:rgba(243,236,216,.7);background-color:#1a2f6a}
 select.chip:focus-visible{outline:3px solid #ffd76a;outline-offset:3px}
-select.chip option{background:#073f3a;color:#f0fffc}
+select.chip option{background:#0e1b44;color:#f2f7ff}
 button.chip[id$="prev"],button.chip[id$="next"],.qstep{width:40px;padding:8px 0;text-align:center}
 .qbox,#gr details{background:var(--card);color:var(--black);border:1px solid var(--card-edge);border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .qbox{max-width:620px;padding:22px}
@@ -127,37 +127,78 @@ button.chip[id$="prev"],button.chip[id$="next"],.qstep{width:40px;padding:8px 0;
 #is,#pvs{font:500 1rem var(--sans);padding:9px 14px;border-radius:999px;border:1px solid rgba(243,236,216,.4);background:var(--chip);color:var(--ink);min-width:240px}
 #is::placeholder,#pvs::placeholder{color:var(--ink-soft)}
 #tabs{font-weight:700;min-width:240px}
+.mwp{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px;margin:0 0 14px;max-width:720px}
+.mwl{display:block;margin:0 0 6px;font:700 .75rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.mwf{width:100%;font:500 1rem var(--sans);padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.2);color:var(--ink)}
+.mwf::placeholder{color:var(--ink-soft)}
+.mwf:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.mwr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}
+.mwh{margin:18px 0 8px;font:700 1.25rem var(--serif)}
+#mwres .sc,#mwlist .sc{max-width:720px}
+#mwlist .chip,#mwres .chip{margin-top:8px}
+#v-mine .sc .ex{font-style:normal}
+
+body{background:radial-gradient(ellipse at 50% -8%,rgba(224,20,40,.42),transparent 55%),radial-gradient(ellipse at 50% 0%,var(--felt) 0%,var(--felt-2) 78%) var(--felt-2) fixed}
+h1{background:linear-gradient(90deg,var(--cyan),var(--mag) 70%,var(--ora));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(var(--acc-rgb),.28);border-radius:16px;padding:14px;margin:0 0 14px}
+.lab{display:block;margin:0 0 6px;font:700 .72rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--cyan)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.seg{display:flex;border:1px solid rgba(var(--acc-rgb),.5);border-radius:999px;overflow:hidden;margin:0 0 14px}
+.seg button{flex:1;background:transparent;color:var(--ink);border:0;padding:11px 6px;font:600 .9rem var(--sans);cursor:pointer}
+.seg button+button{border-left:1px solid rgba(var(--acc-rgb),.35)}
+.seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+.seg button:focus-visible{outline:3px solid #ffd76a;outline-offset:-3px}
+details.snd{margin:0 0 10px}
+details.snd summary{cursor:pointer;color:var(--ink-soft);font:600 .9rem var(--sans);padding:4px 0}
+details.snd[open] summary{margin-bottom:10px}
+#tabs{width:100%;font-size:1.02rem;font-weight:700}
+#filters #fsel{flex:1 1 150px;min-width:0}
+.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
 @media (prefers-reduced-motion:reduce){.in{transition:none}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>The Crash – cartes de vocabulaire</h1>
-  <p class="sub">Cartes, quiz, verbes, expressions et grammaire pour The Crash (chapitres 1 à 15 pour l’instant (le prologue est dans le chapitre 1)). Touche une carte pour la retourner : anglais d’un côté, traduction de l’autre, avec la prononciation simplifiée.</p>
-  <div class="bar tabs">
+  <p class="sub">Touche une carte pour la retourner : anglais d’un côté, traduction de l’autre. Utilise « Aller à » pour ouvrir les quiz, les verbes, la grammaire et plus.</p>
+  <div class="panel">
+    <label class="lab" for="tabs">Aller à</label>
     <select id="tabs" class="chip" aria-label="Section">
-      <option value="cards">Cartes</option>
+      <option value="cards">Cartes de vocabulaire</option>
+      <option value="mine">Mes mots (traduire et ajouter)</option>
       <option value="quiz">Quiz</option>
       <option value="verbs">Verbes irréguliers</option>
-      <option value="pairs">Paires</option>
-      <option value="story">Histoire</option>
+      <option value="pairs">Jeu de paires</option>
+      <option value="story">Histoire (résumés)</option>
       <option value="idioms">Expressions</option>
       <option value="pv">Verbes à particule</option>
       <option value="gram">Grammaire</option>
     </select>
   </div>
   <div id="v-cards">
-  <div class="bar" id="filters" role="group" aria-label="Chapitres"></div>
-  <div class="bar">
-    <button class="chip" id="shuffle" type="button">Mélanger</button>
-    <button class="chip" id="mode" type="button" aria-pressed="false">Voir le français d’abord</button>
-    <button class="chip" id="reset" type="button">Remettre dans l’ordre</button>
-    <button class="chip" id="ess" type="button" aria-pressed="false">Mots essentiels</button>
-    <button class="chip" id="due" type="button" aria-pressed="false">À réviser (0)</button>
-    <button class="chip" id="auto" type="button" aria-pressed="true">Son à la retournée</button>
-    <select id="vacc" class="chip" aria-label="Accent"><option value="en-US">Accent US</option><option value="en-GB">Accent UK</option></select>
-    <select id="vrate" class="chip" aria-label="Vitesse"><option value=".6">Lent</option><option value=".85" selected>Normal</option><option value="1.05">Rapide</option></select>
-    <span class="sp"></span>
+  <div class="panel">
+    <span class="lab">Chapitre</span>
+    <div class="row" id="filters" role="group" aria-label="Chapitres"></div>
+    <span class="lab">Afficher</span>
+    <div class="seg" role="group" aria-label="Filtre des cartes">
+      <button id="segall" type="button" aria-pressed="true">Toutes</button>
+      <button id="ess" type="button" aria-pressed="false">Essentiels</button>
+      <button id="due" type="button" aria-pressed="false">À réviser (0)</button>
+    </div>
+    <span class="lab">Ordre et sens</span>
+    <div class="row">
+      <button class="chip" id="shuffle" type="button">Mélanger</button>
+      <button class="chip" id="reset" type="button">Ordre du livre</button>
+      <button class="chip" id="mode" type="button" aria-pressed="false">Français d’abord</button>
+    </div>
+    <details class="snd">
+      <summary>Son et voix</summary>
+      <div class="row">
+        <button class="chip" id="auto" type="button" aria-pressed="true">Son à la retournée</button>
+        <select id="vacc" class="chip" aria-label="Accent"><option value="en-US">Accent US</option><option value="en-GB">Accent UK</option></select>
+        <select id="vrate" class="chip" aria-label="Vitesse"><option value=".6">Lent</option><option value=".85" selected>Normal</option><option value="1.05">Rapide</option></select>
+      </div>
+    </details>
     <span class="count" id="count" aria-live="polite"></span>
   </div>
   <p class="count" id="prog"></p>
@@ -196,6 +237,20 @@ button.chip[id$="prev"],button.chip[id$="next"],.qstep{width:40px;padding:8px 0;
     <p class="sub">Expressions courantes de l’anglais, avec leur sens en français. Le bouton 🔊 prononce l’expression. Le quiz « Expressions » est dans l’onglet Quiz.</p>
     <div class="bar"><input id="is" type="search" placeholder="Chercher une expression" aria-label="Chercher une expression"><span class="count" id="icount"></span></div>
     <div id="il"></div>
+  </section>
+  <section id="v-mine" hidden>
+    <p class="sub">Tape un mot ou une expression anglaise que tu ne comprends pas : la page cherche sa traduction en français, avec la prononciation. Ajoute-le ensuite à ta liste pour le garder.</p>
+    <div class="mwp">
+      <label class="mwl" for="mwin">Mot ou expression en anglais</label>
+      <input id="mwin" class="mwf" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex : to scour, hunch, once in a blue moon">
+      <label class="mwl" for="mwctx" style="margin-top:12px">Phrase où tu l’as vu (facultatif)</label>
+      <input id="mwctx" class="mwf" type="text" autocomplete="off" spellcheck="false" placeholder="aide à choisir le bon sens">
+      <div class="mwr"><button class="chip" id="mwgo" type="button">Traduire</button><span class="count" id="mwst" aria-live="polite"></span></div>
+      <div id="mwres"></div>
+    </div>
+    <h2 class="mwh">Mes mots <span class="count" id="mwcount"></span></h2>
+    <div class="mwr"><button class="chip" id="mwcopy" type="button">Copier ma liste</button><span class="count" id="mwcm"></span></div>
+    <div id="mwlist"></div>
   </section>
   <section id="v-gram" hidden>
     <p class="sub">Les points de grammaire utiles pour lire le livre. Touche une règle pour la déplier.</p>
@@ -410,8 +465,86 @@ var DATA=[
 ["famished", "FA-micht", "affamé", 15, ["I’m absolutely famished.", "Je suis affamée."]],
 ["listeria", "lis-TI-ri-a", "listéria", 15, ["Avoid cheese with listeria.", "Évite les fromages contaminés par la listéria."]],
 ["cold cuts", "kôld keuts", "charcuterie", 15, ["She avoids cold cuts.", "Elle évite la charcuterie."]],
-["royally", "ROÏ-a-li", "royalement", 15, ["I screwed up royally.", "J’ai merdé royalement."]]
+["royally", "ROÏ-a-li", "royalement", 15, ["I screwed up royally.", "J’ai merdé royalement."]],
+["antiseptic", "an-ti-SEP-tik", "antiseptique", 16, ["It has an antiseptic smell.", "Ça a une odeur d’antiseptique."]],
+["to disinfect", "to dis-IN-fèk-t", "désinfecter", 16, ["Disinfect the wound.", "Désinfecte la plaie."]],
+["to throb", "to throb", "élancer", 16, ["My ankle throbs.", "Ma cheville m’élance."]],
+["mama hen", "MA-ma hèn", "mère poule", 16, ["She’s a real mama hen.", "C’est une vraie mère poule."]],
+["narcotic", "nar-KO-tik", "stupéfiant, antidouleur puissant", 16, ["Narcotics require a prescription.", "Les antidouleurs puissants nécessitent une ordonnance."]],
+["to snatch", "to snatch", "arracher, saisir", 16, ["He snatched the keys.", "Il a arraché les clés."]],
+["ogre", "Ô-gueur", "ogre", 16, ["He looks like an ogre.", "Il ressemble à un ogre."]],
+["kinship", "KIN-chip", "lien de parenté, affinité", 16, ["I felt kinship with her.", "J’ai ressenti une affinité avec elle."]],
+["consensual", "kon-SEN-chou-al", "consenti", 17, ["The relationship was consensual.", "La relation était consentie."]],
+["bedpan", "BÈD-pan", "bassin (de lit)", 17, ["The nurse brought a bedpan.", "L’infirmière a apporté un bassin."]],
+["allies", "A-laïz", "alliés", 17, ["We are allies.", "Nous sommes alliés."]],
+["physiological", "fi-zi-o-LO-dji-k’l", "physiologique", 17, ["It’s a physiological need.", "C’est un besoin physiologique."]],
+["cheeriness", "TCHI-ri-nis", "bonne humeur", 17, ["Her cheeriness annoyed him.", "Sa bonne humeur l’agaçait."]],
+["chipper", "TCHI-peur", "guilleret", 17, ["He was chipper this morning.", "Il était guilleret ce matin."]],
+["solitaire", "SO-li-tèr", "réussite (jeu de cartes)", 18, ["I played solitaire for hours.", "J’ai joué à la réussite pendant des heures."]],
+["spotty", "SPO-ti", "irrégulier (réseau)", 18, ["The service is spotty here.", "Le réseau est irrégulier ici."]],
+["gin rummy", "djin REU-mi", "rami (jeu de cartes)", 18, ["Let’s play gin rummy.", "Jouons au rami."]],
+["dilapidated", "di-LA-pi-déï-tid", "délabré", 18, ["It’s a dilapidated cabin.", "C’est une cabane délabrée."]],
+["brainwashed", "BRÉÏN-ouochd", "conditionné, endoctriné", 18, ["He was brainwashed by the cult.", "Il a été endoctriné par la secte."]],
+["affronted", "a-FREUN-tid", "offensé", 18, ["She looked affronted.", "Elle avait l’air offensée."]],
+["hearty", "HAR-ti", "copieux", 18, ["He ate a hearty meal.", "Il a mangé un repas copieux."]],
+["to postpone", "to pôst-PÔN", "reporter", 18, ["They postponed the trip.", "Ils ont reporté le voyage."]],
+["pulsing", "PEUL-sing", "battant, pulsatile", 18, ["My head was pulsing.", "Ma tête battait."]],
+["shears", "chirz", "cisailles", 19, ["She cut it with shears.", "Elle l’a coupé avec des cisailles."]],
+["waistband", "OUÉÏST-band", "ceinture (de vêtement)", 19, ["The waistband is too tight.", "La ceinture est trop serrée."]],
+["easy peasy", "I-zi PI-zi", "simple comme bonjour (familier)", 19, ["It’s easy peasy!", "C’est simple comme bonjour !"]],
+["off the beaten path", "of dhe BI-t’n path", "à l’écart des sentiers battus", 20, ["They live off the beaten path.", "Ils vivent à l’écart des sentiers battus."]],
+["unpaved", "eun-PÉÏVD", "non goudronné", 20, ["It’s an unpaved road.", "C’est une route non goudronnée."]],
+["solitude", "SO-li-tioud", "solitude", 20, ["He enjoys solitude.", "Il apprécie la solitude."]],
+["frayed", "fréïd", "effiloché", 20, ["The rope was frayed.", "La corde était effilochée."]],
+["jutting out", "DJEU-ting aout", "saillant", 20, ["His bones were jutting out.", "Ses os étaient saillants."]],
+["simmering", "SI-meur-ing", "mijotant", 20, ["The stew is simmering.", "Le ragoût mijote."]],
+["toxins", "TOK-sinz", "toxines", 20, ["The liver removes toxins.", "Le foie élimine les toxines."]],
+["hygiene", "HAÏ-djin", "hygiène", 20, ["Teach kids good hygiene.", "Apprends une bonne hygiène aux enfants."]],
+["lumberjack", "LEUM-beur-djak", "bûcheron", 20, ["He is built like a lumberjack.", "Il est bâti comme un bûcheron."]],
+["gawky", "GO-ki", "dégingandé, gauche", 20, ["She felt tall and gawky.", "Elle se sentait grande et gauche."]],
+["hulking", "HEUL-king", "massif, imposant", 20, ["A hulking man blocked the door.", "Un homme massif bloquait la porte."]],
+["filthy", "FIL-thi", "crasseux", 20, ["His clothes were filthy.", "Ses vêtements étaient crasseux."]],
+["mind your own goddamn business", "maïnd yor ôn GOD-dam BIZ-nis", "occupe-toi de tes affaires (vulgaire)", 20, ["Mind your own goddamn business.", "Occupe-toi de tes foutues affaires."]],
+["spiritual", "SPI-ri-tchou-al", "spirituel", 21, ["She isn’t spiritual.", "Elle n’est pas spirituelle."]],
+["séance", "SÉÏ-ans", "séance de spiritisme", 21, ["They held a séance.", "Ils ont organisé une séance de spiritisme."]],
+["hospice", "HOS-pis", "soins palliatifs", 21, ["She died in hospice.", "Elle est décédée en soins palliatifs."]],
+["commode", "ko-MÔD", "chaise percée", 21, ["He used a commode.", "Il utilisait une chaise percée."]],
+["perpetual", "peur-PÈ-tchou-al", "perpétuel", 21, ["A perpetual silence.", "Un silence perpétuel."]],
+["inflection", "in-FLÈK-ch’n", "intonation", 21, ["I heard a slight inflection in her voice.", "J’ai entendu une légère inflexion dans sa voix."]],
+["peephole", "PIP-hôl", "judas", 21, ["He looked through the peephole.", "Il a regardé par le judas."]],
+["threshold", "THRÈ-chôld", "seuil", 21, ["She stood at the threshold.", "Elle se tenait sur le seuil."]],
+["tizzy", "TI-zi", "panique (familier)", 21, ["Don’t get in a tizzy.", "Ne te mets pas dans tous tes états."]],
+["to tinkle", "to TIN-k’l", "faire pipi (très familier)", 21, ["The kid needs to tinkle.", "L’enfant doit faire pipi."]],
+["vise", "vaïs", "étau", 21, ["His grip was like a vise.", "Sa poigne était un étau."]],
+["paperweight", "PÉÏ-peur-ouéït", "presse-papier", 21, ["A glass paperweight sat on the desk.", "Un presse-papier en verre était posé sur le bureau."]],
+["to clock someone", "to klok SEUM-ouonn", "frapper quelqu’un (familier)", 21, ["He clocked him on the jaw.", "Il l’a frappé à la mâchoire."]],
+["hooey", "HOU-i", "balivernes (familier)", 21, ["That’s a bunch of hooey.", "C’est un tas de balivernes."]],
+["to retreat", "to ri-TRIT", "reculer", 22, ["He retreated to the door.", "Il a reculé jusqu’à la porte."]],
+["to get fresh", "to guèt frech", "se montrer trop entreprenant (familier)", 22, ["He got fresh with her.", "Il s’est montré trop entreprenant avec elle."]],
+["to mean business", "to min BIZ-nis", "ne pas plaisanter", 22, ["Hank meant business.", "Hank ne plaisantait pas."]],
+["arsenal", "AR-seu-n’l", "arsenal", 23, ["He kept an arsenal of rifles.", "Il gardait un arsenal de fusils."]],
+["stranded motorist", "STRAN-did MÔ-teu-rist", "automobiliste en panne", 23, ["He helps stranded motorists.", "Il aide les automobilistes en panne."]],
+["obligingly", "o-BLAÏ-djing-li", "obligeamment", 23, ["She obligingly stepped aside.", "Elle s’est écartée obligeamment."]],
+["unlined", "eun-LAÏND", "sans rides", 23, ["Her face was smooth and unlined.", "Son visage était lisse et sans rides."]],
+["egg", "èg", "bosse (sur le front, familier)", 23, ["He had an egg on his forehead.", "Il avait une bosse sur le front."]],
+["sanitizer", "SA-ni-taï-zeur", "désinfectant", 24, ["Use hand sanitizer.", "Utilise du gel désinfectant."]],
+["creased", "kriist", "froissé", 24, ["The book was creased.", "Le livre était froissé."]],
+["dog-eared", "DOG-ird", "corné", 24, ["It’s a dog-eared paperback.", "C’est un livre de poche corné."]],
+["infertility", "in-feur-TI-li-ti", "infertilité", 24, ["They struggled with infertility.", "Ils ont lutté contre l’infertilité."]],
+["sordid", "SOR-did", "sordide", 24, ["The story is sordid.", "L’histoire est sordide."]],
+["smarting", "SMAR-ting", "qui picote, brûle", 24, ["My wrist was smarting.", "Mon poignet me brûlait."]],
+["high octane", "haï OK-téïn", "très fort, très puissant", 24, ["It’s high octane whiskey.", "C’est un whisky très fort."]],
+["to chug", "to tcheug", "boire d’un trait", 24, ["He chugged the beer.", "Il a bu la bière d’un trait."]],
+["to give a hoot", "to guiv a hout", "se soucier de (familier)", 24, ["I don’t give a hoot.", "Je m’en moque (familier)."]],
+["mayonnaise", "méï-o-NÉÏZ", "mayonnaise", 25, ["She likes mayonnaise.", "Elle aime la mayonnaise."]],
+["wedding band", "OUÈ-ding band", "alliance", 25, ["He wore a wedding band.", "Il portait une alliance."]],
+["IVF", "aï-vi-ÈF", "FIV", 25, ["They tried IVF three times.", "Ils ont tenté la FIV trois fois."]],
+["adoption", "a-DOP-ch’n", "adoption", 25, ["The adoption fell through.", "L’adoption a échoué."]],
+["pantry", "PAN-tri", "garde-manger", 25, ["The pantry is full.", "Le garde-manger est plein."]],
+["to supplement", "to SEU-pli-ment", "compléter", 25, ["He supplements his diet with vitamins.", "Il complète son alimentation avec des vitamines."]]
 ];
+var EPI=70;
+function chl(n){return n===EPI?"Épilogue":"Chapitre "+n}
 var state={filter:"all",frFirst:false,shuffled:false,order:ordAll()};
 var grid=document.getElementById("grid"),filters=document.getElementById("filters"),count=document.getElementById("count");
 
@@ -428,8 +561,8 @@ function render(){
     var d=DATA[i];
     if(state.filter!=="all"&&String(d[3])!==state.filter)return;if(state.ess&&!ESS[d[0]])return;if(state.due&&!isDue(i))return;
     n++;
-    if(state.filter==="all"&&!state.shuffled&&d[3]!==last){last=d[3];html+='<h2 class="chap">Chapitre '+d[3]+' <button class="chip dn" type="button" data-ch="'+d[3]+'" aria-pressed="'+(!!ST.done[d[3]])+'">'+(ST.done[d[3]]?"✓ lu":"Marquer comme lu")+'</button></h2>';}
-    var exTag=d[4]?d[4][0]+" — "+d[4][1]:"",cls=ST.known[i]===1?"kd":ST.known[i]===0?"ku":"",su=SUITKEYS[(d[3]-1)%4],tag="Chapitre "+d[3],rank=d[0].replace(/^(to|the)\s+/,"").charAt(0).toUpperCase();
+    if(state.filter==="all"&&!state.shuffled&&d[3]!==last){last=d[3];html+='<h2 class="chap">'+chl(d[3])+' <button class="chip dn" type="button" data-ch="'+d[3]+'" aria-pressed="'+(!!ST.done[d[3]])+'">'+(ST.done[d[3]]?"✓ lu":"Marquer comme lu")+'</button></h2>';}
+    var exTag=d[4]?d[4][0]+" — "+d[4][1]:"",cls=ST.known[i]===1?"kd":ST.known[i]===0?"ku":"",su=SUITKEYS[(d[3]-1)%4],tag=chl(d[3]),rank=d[0].replace(/^(to|the)\s+/,"").charAt(0).toUpperCase();
     var inner=state.frFirst?faceHTML("front",su,d[2],"",tag,rank)+faceHTML("back",su,d[0],d[1],exTag,rank)
       :faceHTML("front",su,d[0],d[1],tag,rank)+faceHTML("back",su,d[2],d[0],exTag,rank);
     html+='<div class="cw '+cls+'"><button class="card" type="button" aria-pressed="false" aria-label="Carte '+d[0]+'">'+
@@ -440,7 +573,7 @@ function render(){
 }
 function buildFilters(){
   var h='<select id="fsel" class="chip" aria-label="Chapitre"><option value="all">Tous les chapitres</option>';
-  for(var c=1;c<=70;c++)h+='<option value="'+c+'">Chapitre '+c+'</option>';
+  for(var c=1;c<=70;c++)h+='<option value="'+c+'">'+chl(c)+'</option>';
   h+='</select><button class="chip" type="button" id="fprev" aria-label="Chapitre précédent">◀</button><button class="chip" type="button" id="fnext" aria-label="Chapitre suivant">▶</button>';
   filters.innerHTML=h;
   document.getElementById("fsel").value=state.filter;
@@ -469,7 +602,7 @@ document.getElementById("shuffle").addEventListener("click",function(){
 });
 document.getElementById("mode").addEventListener("click",function(){
   state.frFirst=!state.frFirst;this.setAttribute("aria-pressed",state.frFirst);
-  this.textContent=state.frFirst?"Voir l’anglais d’abord":"Voir le français d’abord";render();
+  this.textContent=state.frFirst?"Anglais d’abord":"Français d’abord";render();
 });
 document.getElementById("reset").addEventListener("click",function(){state.shuffled=false;state.order=ordAll();render();});
 var autoSound=true,canSpeak="speechSynthesis" in window;
@@ -519,7 +652,7 @@ renderVerbs();
 
 var Q={list:[],i:0,score:0,dir:"en",done:false};
 var qbox=document.getElementById("qbox"),qch=document.getElementById("qch"),qmode=document.getElementById("qmode"),qdir=document.getElementById("qdir");
-qch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(70)).map(function(_,k){return '<option value="'+(k+1)+'">Chapitre '+(k+1)+'</option>'}).join("");
+qch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(70)).map(function(_,k){return '<option value="'+(k+1)+'">'+chl(k+1)+'</option>'}).join("");
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function mkOpts(ans,pool){var o=[ans];shuf(pool.slice()).some(function(t){if(o.indexOf(t)<0)o.push(t);return o.length===4});return shuf(o)}
 function startQuiz(){
@@ -531,7 +664,7 @@ function startQuiz(){
     if(!pool.length){qbox.innerHTML='<p class="qres">Rien à revoir pour le moment</p><p>Reviens plus tard : tes cartes réapparaîtront quand elles seront à réviser, ou marque des cartes avec ✗.</p>';return}
     items=shuf(pool.slice()).slice(0,10).map(function(d){
       var ans=en?d[2]:d[0];
-      return {i:DATA.indexOf(d),word:d[0],tag:"Chapitre "+d[3],prompt:en?d[0]:d[2],sub:en?d[1]:"Trouve le mot anglais",ans:ans,
+      return {i:DATA.indexOf(d),word:d[0],tag:chl(d[3]),prompt:en?d[0]:d[2],sub:en?d[1]:"Trouve le mot anglais",ans:ans,
         opts:mkOpts(ans,DATA.map(function(x){return en?x[2]:x[0]})),say:d[0],expl:d[0]+" = "+d[2],sayFirst:en};
     });
   }else if(m==="particles"){
@@ -600,7 +733,7 @@ document.getElementById("qdir").addEventListener("click",function(){
   Q.dir=Q.dir==="en"?"fr":"en";this.setAttribute("aria-pressed",Q.dir==="fr");
   this.textContent=Q.dir==="en"?"Anglais → français":"Français → anglais";startQuiz();
 });
-var VIEWS={cards:"v-cards",quiz:"v-quiz",verbs:"v-verbs",pairs:"v-pairs",story:"v-story",idioms:"v-idioms",pv:"v-pv",gram:"v-gram"};
+var VIEWS={mine:"v-mine",cards:"v-cards",quiz:"v-quiz",verbs:"v-verbs",pairs:"v-pairs",story:"v-story",idioms:"v-idioms",pv:"v-pv",gram:"v-gram"};
 document.getElementById("tabs").addEventListener("change",function(){
   var v=this.value;
   Object.keys(VIEWS).forEach(function(k){document.getElementById(VIEWS[k]).hidden=(k!==v)});
@@ -609,7 +742,7 @@ document.getElementById("tabs").addEventListener("change",function(){
   window.scrollTo(0,0);
 });
 
-var STQ=[["Où habite Tegan au début du livre ?", ["Dans un petit studio à Lewiston, dans le Maine", "Dans une grande maison en Floride", "Dans un hôtel de montagne", "Chez son frère"], "Elle vit dans un studio d’un quartier difficile de Lewiston.", 1], ["Qui est Jackson Bruckner ?", ["L’avocat qui s’occupe du contrat de Simon", "Le père de l’enfant", "Le frère de Tegan", "Un voisin"], "Il vient régulièrement à son appartement pour régler le contrat.", 1], ["Comment Tegan appelle-t-elle son bébé ?", ["Little Tuna", "Baby Bear", "Sunshine", "Peanut"], "Elle a un faible pour le thon pendant sa grossesse.", 2], ["Que Jackson offre-t-il pour le bébé au chapitre 3 ?", ["Un body rose et brillant", "Une peluche", "Un berceau", "Un livre"], "Le body porte l’inscription « My Mommy Loves Me ».", 3], ["Quel est le métier de Dennis, le frère de Tegan ?", ["Moniteur de ski", "Médecin", "Avocat", "Comptable"], "Il travaille dans la station Snow Mountain.", 4], ["Qu’est-ce qui réveille le souvenir de Tegan au chapitre 5 ?", ["L’eau de Cologne de Simon", "Une photo", "Un appel", "Un message"], "Le parfum la ramène à la nuit où son bébé a été conçu.", 5], ["Que propose Dennis à Tegan au chapitre 7 ?", ["De venir passer quelques semaines chez lui", "De lui envoyer de l’argent", "De venir à l’hôpital", "De signer le contrat"], "Il l’invite à venir se reposer dans sa chambre d’amis jusqu’à la naissance.", 7], ["Que se passe-t-il pendant l’appel de Jackson ?", ["La communication est coupée", "Il lui annonce une bonne nouvelle", "Il lui raccroche au nez", "Il arrive devant chez elle"], "Les grésillements rendent ses phrases inaudibles.", 9], ["Que fait la voiture de Tegan sur la route enneigée ?", ["Elle dérape et percute un arbre", "Elle tombe en panne d’essence", "Elle s’arrête", "Elle fait demi-tour"], "Elle glisse sur le verglas et ne peut pas freiner.", 9], ["Qu’apporte l’homme barbu à la voiture de Tegan au chapitre 11 ?", ["Une pelle", "Une couverture", "Un téléphone", "Une corde"], "Il dégage la neige qui bloque la portière.", 11], ["Où Hank et Polly installent-ils Tegan pour la nuit ?", ["Dans le sous-sol, dans un lit médicalisé", "Sur le canapé", "Dans la chambre d’amis", "Dans le grenier"], "Le sous-sol a été converti en chambre médicale.", 13], ["Qu’est-ce qui manque dans le sac de Tegan au chapitre 14 ?", ["Son spray au poivre", "Son portefeuille", "Ses clés", "Son permis"], "Elle remarque que son spray au poivre a disparu.", 14]],SUM=[[1, "Le prologue montre une narratrice qui avoue avoir tué quelqu’un après « le crash » et affirme que c’était la seule solution. Une semaine avant l’accident, Tegan, 23 ans, enceinte de huit mois, rentre épuisée du supermarché. Devant son immeuble, elle prend un homme pour un rôdeur, mais c’est Jackson, l’avocat chargé de son contrat."], [2, "Tegan monte les escaliers, essoufflée, et croise sa voisine Mrs. Walden, qui la juge sévèrement. Elle rentre dans son studio vétuste et décrit son quotidien, ses fringales de thon et le surnom « Little Tuna » qu’elle donne à son bébé."], [3, "Jackson apporte un body pour le bébé. Tegan explique le contrat : le père de l’enfant, Simon Lamar, homme d’affaires marié, lui offre beaucoup d’argent contre un accord de confidentialité. Elle raconte aussi sa rencontre avec lui dans un bar."], [4, "Tegan a des contractions d’entraînement et un sommeil agité, hanté par le visage de Simon. Elle appelle son frère Dennis, moniteur de ski, qui est trop occupé pour venir. Elle se sent seule."], [5, "C’est le jour de la signature. Simon arrive, froid et méprisant. En sentant son eau de Cologne, Tegan retrouve soudain un souvenir bouleversant de la nuit de la conception. Ce passage traite d’un sujet très sensible, que je ne détaille pas."], [6, "Bouleversée, Tegan accuse Simon devant Jackson. Elle se réfugie dans la salle de bains, où Jackson la rejoint, troublé, et lui demande de s’expliquer."], [7, "Tegan pleure après le départ de Jackson et Simon : elle a refusé le contrat et se retrouve à la case départ. Son frère Dennis l’appelle, joyeux, et lui propose de passer quelques semaines chez lui. Elle décide de le rejoindre."], [8, "Tegan prépare son sac, croise Mrs. Walden et prend la route malgré la tempête qui approche. Dennis la rappelle pendant le trajet, et elle lui promet de tout lui expliquer à son arrivée."], [9, "Tegan se perd sur une petite route enneigée. Jackson l’appelle, mais la communication est coupée. Sa voiture dérape et percute un arbre."], [10, "Coincée dans sa voiture, la cheville blessée, Tegan ne parvient pas à appeler les urgences. Le froid s’installe et elle craint de ne pas être retrouvée, jusqu’à ce que des phares apparaissent dans la tempête."], [11, "Un homme imposant, avec une grande barbe, s’approche de sa voiture avec une pelle. Il dégage la portière et Tegan doit décider si elle peut lui faire confiance."], [12, "L’homme se présente sous le nom de Hank et emmène Tegan dans sa camionnette. Terrifiée, elle découvre qu’il vit avec sa femme Polly, ancienne infirmière, dans une cabane isolée."], [13, "Hank installe Tegan dans une pièce du sous-sol aménagée en chambre médicale, car la tempête a coupé l’électricité et le téléphone. Polly la rassure et lui propose du paracétamol, mais l’endroit l’inquiète."], [14, "Polly soigne Tegan avec des couvertures et des cachets. Tegan remarque une ecchymose sur son poignet et soupçonne Hank de violence. Elle invente un mari fictif pour paraître plus « normale »."], [15, "Tegan entend des bruits sourds et une dispute à l’étage. Polly revient avec un sandwich, visiblement tendue, tandis que Tegan constate que son spray au poivre a disparu."]];
+var STQ=[["Où habite Tegan au début du livre ?", ["Dans un petit studio à Lewiston, dans le Maine", "Dans une grande maison en Floride", "Dans un hôtel de montagne", "Chez son frère"], "Elle vit dans un studio d’un quartier difficile de Lewiston.", 1], ["Qui est Jackson Bruckner ?", ["L’avocat qui s’occupe du contrat de Simon", "Le père de l’enfant", "Le frère de Tegan", "Un voisin"], "Il vient régulièrement à son appartement pour régler le contrat.", 1], ["Comment Tegan appelle-t-elle son bébé ?", ["Little Tuna", "Baby Bear", "Sunshine", "Peanut"], "Elle a un faible pour le thon pendant sa grossesse.", 2], ["Que Jackson offre-t-il pour le bébé au chapitre 3 ?", ["Un body rose et brillant", "Une peluche", "Un berceau", "Un livre"], "Le body porte l’inscription « My Mommy Loves Me ».", 3], ["Quel est le métier de Dennis, le frère de Tegan ?", ["Moniteur de ski", "Médecin", "Avocat", "Comptable"], "Il travaille dans la station Snow Mountain.", 4], ["Qu’est-ce qui réveille le souvenir de Tegan au chapitre 5 ?", ["L’eau de Cologne de Simon", "Une photo", "Un appel", "Un message"], "Le parfum la ramène à la nuit où son bébé a été conçu.", 5], ["Que propose Dennis à Tegan au chapitre 7 ?", ["De venir passer quelques semaines chez lui", "De lui envoyer de l’argent", "De venir à l’hôpital", "De signer le contrat"], "Il l’invite à venir se reposer dans sa chambre d’amis jusqu’à la naissance.", 7], ["Que se passe-t-il pendant l’appel de Jackson ?", ["La communication est coupée", "Il lui annonce une bonne nouvelle", "Il lui raccroche au nez", "Il arrive devant chez elle"], "Les grésillements rendent ses phrases inaudibles.", 9], ["Que fait la voiture de Tegan sur la route enneigée ?", ["Elle dérape et percute un arbre", "Elle tombe en panne d’essence", "Elle s’arrête", "Elle fait demi-tour"], "Elle glisse sur le verglas et ne peut pas freiner.", 9], ["Qu’apporte l’homme barbu à la voiture de Tegan au chapitre 11 ?", ["Une pelle", "Une couverture", "Un téléphone", "Une corde"], "Il dégage la neige qui bloque la portière.", 11], ["Où Hank et Polly installent-ils Tegan pour la nuit ?", ["Dans le sous-sol, dans un lit médicalisé", "Sur le canapé", "Dans la chambre d’amis", "Dans le grenier"], "Le sous-sol a été converti en chambre médicale.", 13], ["Qu’est-ce qui manque dans le sac de Tegan au chapitre 14 ?", ["Son spray au poivre", "Son portefeuille", "Ses clés", "Son permis"], "Elle remarque que son spray au poivre a disparu.", 14], ["Pourquoi Tegan refuse-t-elle l’antidouleur que lui apporte Polly ?", ["Pour protéger son bébé", "Parce qu’elle est allergique", "Parce qu’il est périmé", "Parce qu’elle n’a pas mal"], "Elle veut rester lucide et ne rien prendre qui puisse nuire à son enfant.", 16], ["Que dit Polly sur le téléphone au chapitre 17 ?", ["Que les lignes sont toujours coupées", "Qu’il est réparé", "Qu’il est caché", "Qu’il est cassé"], "Elle explique qu’il n’y a ni téléphone ni réseau et que la neige bloque tout.", 17], ["À quel jeu de cartes jouent Tegan et Polly ?", ["Au rami (gin rummy)", "Au poker", "À la bataille", "Au huit américain"], "Elles se disputent sur la valeur de l’as.", 18], ["Qui est Sadie ?", ["La petite voisine de sept ans", "La nièce de Tegan", "La fille de Polly", "Une infirmière"], "Polly l’accueille, la baigne et la nourrit.", 20], ["Qui frappe à la porte de Polly en pleine soirée au chapitre 21 ?", ["Mitch, le père de Sadie", "Hank", "Angela", "Un policier"], "Mitch arrive ivre et furieux.", 21], ["Que prend Polly dans le sac de Tegan au chapitre 24 ?", ["Son téléphone et son spray au poivre", "Son portefeuille", "Ses clés", "Sa flasque"], "Elle les met discrètement dans sa poche.", 24]],SUM=[[1, "Le prologue montre une narratrice qui avoue avoir tué quelqu’un après « le crash » et affirme que c’était la seule solution. Une semaine avant l’accident, Tegan, 23 ans, enceinte de huit mois, rentre épuisée du supermarché. Devant son immeuble, elle prend un homme pour un rôdeur, mais c’est Jackson, l’avocat chargé de son contrat."], [2, "Tegan monte les escaliers, essoufflée, et croise sa voisine Mrs. Walden, qui la juge sévèrement. Elle rentre dans son studio vétuste et décrit son quotidien, ses fringales de thon et le surnom « Little Tuna » qu’elle donne à son bébé."], [3, "Jackson apporte un body pour le bébé. Tegan explique le contrat : le père de l’enfant, Simon Lamar, homme d’affaires marié, lui offre beaucoup d’argent contre un accord de confidentialité. Elle raconte aussi sa rencontre avec lui dans un bar."], [4, "Tegan a des contractions d’entraînement et un sommeil agité, hanté par le visage de Simon. Elle appelle son frère Dennis, moniteur de ski, qui est trop occupé pour venir. Elle se sent seule."], [5, "C’est le jour de la signature. Simon arrive, froid et méprisant. En sentant son eau de Cologne, Tegan retrouve soudain un souvenir bouleversant de la nuit de la conception. Ce passage traite d’un sujet très sensible, que je ne détaille pas."], [6, "Bouleversée, Tegan accuse Simon devant Jackson. Elle se réfugie dans la salle de bains, où Jackson la rejoint, troublé, et lui demande de s’expliquer."], [7, "Tegan pleure après le départ de Jackson et Simon : elle a refusé le contrat et se retrouve à la case départ. Son frère Dennis l’appelle, joyeux, et lui propose de passer quelques semaines chez lui. Elle décide de le rejoindre."], [8, "Tegan prépare son sac, croise Mrs. Walden et prend la route malgré la tempête qui approche. Dennis la rappelle pendant le trajet, et elle lui promet de tout lui expliquer à son arrivée."], [9, "Tegan se perd sur une petite route enneigée. Jackson l’appelle, mais la communication est coupée. Sa voiture dérape et percute un arbre."], [10, "Coincée dans sa voiture, la cheville blessée, Tegan ne parvient pas à appeler les urgences. Le froid s’installe et elle craint de ne pas être retrouvée, jusqu’à ce que des phares apparaissent dans la tempête."], [11, "Un homme imposant, avec une grande barbe, s’approche de sa voiture avec une pelle. Il dégage la portière et Tegan doit décider si elle peut lui faire confiance."], [12, "L’homme se présente sous le nom de Hank et emmène Tegan dans sa camionnette. Terrifiée, elle découvre qu’il vit avec sa femme Polly, ancienne infirmière, dans une cabane isolée."], [13, "Hank installe Tegan dans une pièce du sous-sol aménagée en chambre médicale, car la tempête a coupé l’électricité et le téléphone. Polly la rassure et lui propose du paracétamol, mais l’endroit l’inquiète."], [14, "Polly soigne Tegan avec des couvertures et des cachets. Tegan remarque une ecchymose sur son poignet et soupçonne Hank de violence. Elle invente un mari fictif pour paraître plus « normale »."], [15, "Tegan entend des bruits sourds et une dispute à l’étage. Polly revient avec un sandwich, visiblement tendue, tandis que Tegan constate que son spray au poivre a disparu."], [16, "Seule dans la pièce sombre du sous-sol, Tegan s’inquiète pour sa cheville et pour son téléphone, qui a disparu avec son spray au poivre. Polly lui apporte un puissant antidouleur, mais Tegan refuse de le prendre pour protéger son bébé."], [17, "Après une nuit blanche hantée par ses cauchemars, Tegan apprend que le téléphone est toujours coupé et que la neige bloque tout. Polly lui annonce qu’il faudra attendre le chasse-neige et lui demande le numéro de son « mari »."], [18, "Tegan passe la matinée à pleurer en pensant à Dennis. À midi, Polly lui sert un sandwich et propose une partie de cartes. Pendant la partie de rami, Tegan remarque que Polly semble soumise à son mari."], [19, "Tegan accepte que Polly coupe son pantalon pour enlever la botte de sa cheville enflée. Elle commence à penser que Hank pourrait la retenir de force, et ressent un terrible pressentiment."], [20, "Début de la partie II, la veille de l’accident, du point de vue de Polly. Dans sa cabane isolée, elle accueille la petite voisine Sadie, qu’elle lave et nourrit avant que son mari Hank ne rentre."], [21, "Polly reçoit un appel de son amie Angela, qui lui annonce sa grossesse, ce qui lui fait mal. Un homme furieux, le père de Sadie, frappe alors à sa porte."], [22, "Mitch, ivre et furieux, menace Polly. Hank rentre à temps et le chasse. Ensuite, il s’inquiète pour sa femme."], [23, "Pendant la tempête, Hank rentre tard avec une jeune femme blessée, Tegan, trouvée sur la route. Polly accepte de l’héberger et de la soigner."], [24, "Polly installe Tegan dans l’ancienne chambre médicale de sa mère, au sous-sol, puis fouille son sac et y prend son téléphone et son spray au poivre."], [25, "Polly prépare un sandwich au thon pour Tegan et repense à son propre parcours, marqué par des années de difficultés à avoir un enfant."]];
 var ST={known:{},miss:{},done:{},box:{},due:{}};
 try{var raw=localStorage.getItem("crash-v1");if(raw){var o=JSON.parse(raw);ST.known=o.known||{};ST.miss=o.miss||{};ST.done=o.done||{};ST.box=o.box||{};ST.due=o.due||{}}}catch(e){}
 function save(){try{localStorage.setItem("crash-v1",JSON.stringify(ST))}catch(e){}}
@@ -647,9 +780,9 @@ function listen(){
     r.start();h.textContent="Je t’écoute…";
   }catch(err){h.textContent="Micro indisponible."}
 }
-document.getElementById("sm").innerHTML=SUM.map(function(x){return '<div class="sc"><h3>Chapitre '+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("")+'<p class="count">Résumés des chapitres 1 à 15. Les suivants seront ajoutés par lots. Les suivants seront ajoutés par lots. Les suivants seront ajoutés par lots.</p>';
+document.getElementById("sm").innerHTML=SUM.map(function(x){return '<div class="sc"><h3>'+chl(x[0])+'</h3><p>'+x[1]+'</p></div>'}).join("")+'<p class="count">Résumés des chapitres 1 à 25. Les suivants seront ajoutés par lots. Les suivants seront ajoutés par lots. Les suivants seront ajoutés par lots.</p>';
 var pch=document.getElementById("pch"),P={};
-pch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(70)).map(function(_,k){return '<option value="'+(k+1)+'">Chapitre '+(k+1)+'</option>'}).join("");
+pch.innerHTML='<option value="all">Tous les chapitres</option>'+Array.apply(null,Array(70)).map(function(_,k){return '<option value="'+(k+1)+'">'+chl(k+1)+'</option>'}).join("");
 function newPairs(){
   var pool=DATA.filter(function(d){return pch.value==="all"||String(d[3])===pch.value});
   var it=shuf(pool.slice()).slice(0,6),t=[];
@@ -714,14 +847,103 @@ document.getElementById("pvl").addEventListener("click",function(e){
 });
 renderPV();
 
-var ESS={};["sciatica", "lingering", "swollen", "to pivot", "to bypass", "craving", "contraction", "paternity test", "infidelity", "clause", "to broker", "paranoid", "nightmares", "to fuss over", "nervous wreck", "dementia", "to relinquish", "accusation", "cologne", "victim", "trauma", "to vomit", "disgust", "naked", "to assault", "condom", "pissed off", "damn", "to drug", "delusional", "impending", "reckless", "bitterly", "inaudible", "traction", "blizzard", "slick", "agony", "to obscure", "to flag down", "hysterical", "gruff", "innocuous", "decay", "excruciating", "premature", "to back down", "bruise", "no-nonsense", "strained", "famished", "to screw up", "loaded", "to freak out", "bastard", "what the hell", "to veer", "to pin", "to chuckle"].forEach(function(w){ESS[w]=1});
+var ESS={};["sciatica", "lingering", "swollen", "to pivot", "to bypass", "craving", "contraction", "paternity test", "infidelity", "clause", "to broker", "paranoid", "nightmares", "to fuss over", "nervous wreck", "dementia", "to relinquish", "accusation", "cologne", "victim", "trauma", "to vomit", "disgust", "naked", "to assault", "condom", "pissed off", "damn", "to drug", "delusional", "impending", "reckless", "bitterly", "inaudible", "traction", "blizzard", "slick", "agony", "to obscure", "to flag down", "hysterical", "gruff", "innocuous", "decay", "excruciating", "premature", "to back down", "bruise", "no-nonsense", "strained", "famished", "to screw up", "loaded", "to freak out", "bastard", "what the hell", "to veer", "to pin", "to chuckle", "to disinfect", "to postpone", "hygiene", "spiritual", "perpetual", "threshold", "to retreat", "to mean business", "obligingly", "sanitizer", "infertility", "sordid", "adoption", "to supplement", "solitude", "toxins", "hearty", "dilapidated", "brainwashed", "spotty", "consensual", "allies", "physiological", "hospice", "hulking", "filthy", "mind your own goddamn business", "easy peasy", "hooey", "to give a hoot", "to clock someone", "to get fresh", "tizzy"].forEach(function(w){ESS[w]=1});
 var DAY=86400000,INT=[0,600000,DAY,3*DAY,7*DAY,21*DAY];
 function srs(i,ok){var b=ST.box[i]||1;b=ok?Math.min(5,b+1):1;ST.box[i]=b;ST.due[i]=Date.now()+INT[b]}
 function isDue(i){return ST.box[i]!=null&&ST.due[i]<=Date.now()}
-document.getElementById("ess").textContent="Mots essentiels ("+DATA.filter(function(d){return ESS[d[0]]}).length+")";
-document.getElementById("ess").addEventListener("click",function(){state.ess=!state.ess;this.setAttribute("aria-pressed",state.ess);render()});
-document.getElementById("due").addEventListener("click",function(){state.due=!state.due;this.setAttribute("aria-pressed",state.due);render()});
+document.getElementById("ess").textContent="Essentiels ("+DATA.filter(function(d){return ESS[d[0]]}).length+")";
+
+
 function ordAll(){return DATA.map(function(_,i){return i}).sort(function(a,b){var ka=DATA[a][0].toLowerCase().replace(/^(to|the)\s+/,""),kb=DATA[b][0].toLowerCase().replace(/^(to|the)\s+/,"");return DATA[a][3]-DATA[b][3]||ka.localeCompare(kb,"en")||a-b})}
+
+(function(){
+var KEY="crash-mywords",list=[],cur=null;
+try{list=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){list=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
+var inp=document.getElementById("mwin"),ctx=document.getElementById("mwctx"),st=document.getElementById("mwst"),res=document.getElementById("mwres"),box=document.getElementById("mwlist");
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function card(w,extra){
+  var c=el("div","sc"),h=el("h3",null,w.word),b=el("button","ib","🔊");
+  b.type="button";b.setAttribute("aria-label","Écouter");
+  b.addEventListener("click",function(){speak(w.word+(w.example_en?". "+w.example_en:""))});
+  h.appendChild(b);c.appendChild(h);
+  if(w.pron)c.appendChild(el("p",null,w.pron));
+  c.appendChild(el("p",null,w.fr+(w.register?" ("+w.register+")":"")));
+  if(w.alt)c.appendChild(el("p","ex","Autres sens : "+w.alt));
+  if(w.example_en)c.appendChild(el("p","ex",w.example_en+(w.example_fr?" — "+w.example_fr:"")));
+  if(extra)c.appendChild(extra);
+  return c;
+}
+function renderList(){
+  box.textContent="";
+  document.getElementById("mwcount").textContent="("+list.length+")";
+  list.forEach(function(w,i){
+    var d=el("button","chip","Supprimer");d.type="button";
+    d.addEventListener("click",function(){list.splice(i,1);save();renderList()});
+    box.appendChild(card(w,d));
+  });
+  if(!list.length)box.appendChild(el("p","count","Ta liste est vide. Traduis un mot, puis ajoute-le ici."));
+}
+function showResult(w){
+  res.textContent="";cur=w;
+  var a=el("button","chip","Ajouter à mes mots");a.type="button";
+  a.addEventListener("click",function(){
+    var low=w.word.toLowerCase();
+    if(!list.some(function(x){return x.word.toLowerCase()===low})){list.unshift(w);save();renderList()}
+    a.textContent="Ajouté ✓";a.disabled=true;
+  });
+  res.appendChild(card(w,a));
+}
+function manual(word){
+  res.textContent="";
+  var wrap=el("div","sc"),f=el("input","mwf");f.type="text";f.placeholder="Écris la traduction en français";
+  var a=el("button","chip","Ajouter à mes mots");a.type="button";
+  a.addEventListener("click",function(){
+    if(!f.value.trim())return;
+    list.unshift({word:word,pron:"",fr:f.value.trim(),alt:"",register:"",example_en:"",example_fr:""});
+    save();renderList();res.textContent="";st.textContent="Ajouté.";inp.value="";
+  });
+  wrap.appendChild(el("h3",null,word));wrap.appendChild(f);wrap.appendChild(a);res.appendChild(wrap);
+}
+async function go(){
+  var w=inp.value.trim(),c=ctx.value.trim();
+  if(!w)return;
+  st.textContent="Je cherche la traduction…";res.textContent="";
+  var sample=null;
+  try{sample=await claude.use("sample")}catch(e){}
+  if(!sample){st.textContent="La traduction automatique n’est pas disponible ici. Tu peux écrire la traduction toi-même.";manual(w);return}
+  var prompt="Tu es un dictionnaire anglais-français pour un francophone qui apprend l’anglais. Réponds UNIQUEMENT avec un objet JSON, sans texte autour ni balises, de la forme {\"word\":\"\",\"pron\":\"\",\"fr\":\"\",\"alt\":\"\",\"register\":\"\",\"example_en\":\"\",\"example_fr\":\"\"}. word = le mot ou l’expression en anglais (forme de base, avec « to » pour un verbe). pron = prononciation simplifiée pour un francophone, syllabe accentuée en MAJUSCULES (exemple : ik-SEP-ch’n). fr = la traduction française la plus courante, courte, adaptée au contexte s’il y en a un. alt = d’autres sens courants en français, séparés par des virgules (vide si inutile). register = familier, vulgaire, soutenu ou argot si c’est le cas, sinon vide. example_en = une phrase d’exemple courte et simple que tu inventes. example_fr = sa traduction. Si le texte n’est pas de l’anglais, corrige-le ou traduis-le au mieux. Mot ou expression à traduire : "+JSON.stringify(w)+(c?". Phrase où il a été vu (pour choisir le bon sens) : "+JSON.stringify(c):"");
+  try{
+    var r=await sample.json(prompt,{modelTier:"quick"});
+    if(!r||!r.fr){st.textContent="Je n’ai pas trouvé de traduction. Réessaie, ou écris-la toi-même.";manual(w);return}
+    st.textContent="";
+    showResult({word:String(r.word||w),pron:String(r.pron||""),fr:String(r.fr),alt:String(r.alt||""),register:String(r.register||""),example_en:String(r.example_en||""),example_fr:String(r.example_fr||"")});
+  }catch(err){
+    var code=err&&err.code;
+    st.textContent=code==="not_granted"?"Tu as refusé l’accès à Claude. Tu peux écrire la traduction toi-même.":code==="rate_limited"?"Trop de demandes. Attends un instant puis réessaie.":"La traduction a échoué. Tu peux écrire la traduction toi-même.";
+    manual(w);
+  }
+}
+document.getElementById("mwgo").addEventListener("click",go);
+inp.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+document.getElementById("mwcopy").addEventListener("click",function(){
+  var t=list.map(function(w){return [w.word,w.pron,w.fr,w.example_en].join("\t")}).join("\n"),m=document.getElementById("mwcm");
+  if(!t){m.textContent="Rien à copier.";return}
+  function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();m.textContent=ok?"Copié.":"Copie impossible ici."}
+  try{navigator.clipboard.writeText(t).then(function(){m.textContent="Copié."},fb)}catch(e){fb()}
+});
+renderList();
+})();
+function setSeg(m){
+  state.ess=(m==="ess");state.due=(m==="due");
+  document.getElementById("segall").setAttribute("aria-pressed",m==="all");
+  document.getElementById("ess").setAttribute("aria-pressed",m==="ess");
+  document.getElementById("due").setAttribute("aria-pressed",m==="due");
+  render();
+}
+document.getElementById("segall").addEventListener("click",function(){setSeg("all")});
+document.getElementById("ess").addEventListener("click",function(){setSeg(state.ess?"all":"ess")});
+document.getElementById("due").addEventListener("click",function(){setSeg(state.due?"all":"due")});
 buildFilters();render();
 </script>
 </body>
